@@ -11,9 +11,9 @@ const connection = db.createConnection({
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_DATABASE
-   /* ssl: {
-        rejectUnauthorized: false,
-    }, */
+    /* ssl: {
+         rejectUnauthorized: false,
+     }, */
 });
 
 connection.connect((error) => {
@@ -22,5 +22,34 @@ connection.connect((error) => {
         return;
     }
     console.log("Connected to database!")
+    createTable();
 });
+
+function createTable() {
+
+    //Tar bort tabellen den redan är skapad
+    connection.query("DROP TABLE IF EXISTS workexp", (error) => {
+        if (error) {
+            console.error("Could not drop table :" + error);
+        }
+        connection.query(`CREATE TABLE IF NOT EXISTS workexp(
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            companyname VARCHAR(40),
+            jobtitle VARCHAR(40),
+            location VARCHAR(40),
+            startdate DATE,
+            enddate DATE,
+            description TEXT,
+            created TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        
+            )`, (error) => {
+                if (error) {
+                    console.error("Could not create table: " + error);
+                }
+            });
+    });
+
+    console.log("Table created successfully!");
+
+}
 
