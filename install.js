@@ -25,6 +25,7 @@ connection.connect((error) => {
     createTable();
 });
 
+//Skapar tabell till databasen
 function createTable() {
 
     //Tar bort tabellen den redan är skapad
@@ -32,6 +33,8 @@ function createTable() {
         if (error) {
             console.error("Could not drop table :" + error);
         }
+
+        //Skapar tabell
         connection.query(`CREATE TABLE IF NOT EXISTS workexp(
             id INT AUTO_INCREMENT PRIMARY KEY,
             companyname VARCHAR(40),
