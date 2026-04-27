@@ -1,34 +1,35 @@
 //Hämtar anslutning från db.js
-const connection = require('./db');
+const db = require('./db');
 
 //Skapar tabell till databasen
 function createTable() {
 
     //Tar bort tabellen den redan är skapad
-    connection.query("DROP TABLE IF EXISTS workexp", (error) => {
+    db.query("DROP TABLE IF EXISTS workexp", (error) => {
         if (error) {
             console.error("Could not drop table :" + error);
         }
 
         //Skapar tabell
-        connection.query(`CREATE TABLE IF NOT EXISTS workexp(
+        db.query(`CREATE TABLE IF NOT EXISTS workexp(
             id INT AUTO_INCREMENT PRIMARY KEY,
-            companyname VARCHAR(40),
-            jobtitle VARCHAR(40),
+            companyname VARCHAR(40) NOT NULL,
+            jobtitle VARCHAR(40) NOT NULL,
             location VARCHAR(40),
             startdate DATE,
             enddate DATE,
-            description TEXT,
+            description TEXT NOT NULL,
             created TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         
             )`, (error) => {
                 if (error) {
                     console.error("Could not create table: " + error);
                 }
+                 console.log("Table created successfully!");
             });
     });
 
-    console.log("Table created successfully!");
+   
 
 }
 //Anropar funktionen

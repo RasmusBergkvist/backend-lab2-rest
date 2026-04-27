@@ -5,7 +5,7 @@ const mysql = require("mysql");
 require('dotenv').config();
 
 //Anslutningsinställningar till databasen
-const connection = mysql.createConnection({
+const db = mysql.createConnection({
     host: process.env.DB_HOST,
     port: process.env.DB_PORT,
     user: process.env.DB_USER,
@@ -16,7 +16,7 @@ const connection = mysql.createConnection({
      }, */
 });
 
-connection.connect((error) => {
+db.connect((error) => {
     if (error) {
         console.error("Connection failed: " + error)
         return;
@@ -25,4 +25,4 @@ connection.connect((error) => {
     
 });
 
-module.exports = connection;
+module.exports = db;
