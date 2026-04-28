@@ -17,6 +17,7 @@ const db = mysql.createConnection({
      }, */
 });
 
+
 db.connect((error) => {
     if (error) {
         console.error("Connection failed: " + error)

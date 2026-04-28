@@ -5,21 +5,24 @@ const db = require("../db");
 //Skapar router till endpoints
 const router = express.Router();
 
+
 //Route som hämtar allt i tabellen workexp
 router.get("/", (req, res) => {
     db.query("SELECT * FROM workexp", (error, result) => {
 
         //Vid fel skickas status 500 som felmeddelande.
         if (error) {
-            return res.status(500).json({ message: "Failed to get data" });
+            
+            console.log(error)
+            return res.status(500).json({ message: "Failed to get data"});
         }
 
         //Om inget result finns.
-        if (result === 0) {
+        if (result.length === 0) {
             return res.status(404).json({ message: "No posts found" });
         }
 
-        //Loppar igenom och ersätter tomma slutdatum med "Pågående anställning".
+       //Loppar igenom och ersätter tomma slutdatum med "Pågående anställning".
         result.forEach(row => {
             if (!row.enddate || row.enddate === "0000-00-00") {
                 row.enddate = "Pågående anställning";
@@ -27,7 +30,7 @@ router.get("/", (req, res) => {
         });
 
 
-        res.json(result);
+         res.json(result);
     });
 
 });
@@ -45,7 +48,7 @@ router.get("/:id", (req, res) => {
         }
 
         //Om inget result finns
-        if (result === 0) {
+        if (result.length === 0) {
             return res.status(404).json({ message: "No posts found" });
         }
 
@@ -56,13 +59,12 @@ router.get("/:id", (req, res) => {
             }
         });
 
-
-        res.json(result);
+       res.json(result);
     });
 });
 
 
-//Post rows
+//Lägg till poster om arbetslivserfarenhet
 router.post("/", (req, res) => {
     const { companyname, jobtitle, location, startdate, enddate, description } = req.body;
 
@@ -88,15 +90,15 @@ router.post("/", (req, res) => {
             if (error) {
                 return res.status(500).json({ message: "Failed to get date" });
             }
-
+            //Om data redan finns skickas ett statusmeddelaned 409 Conflict.
             if (result.length > 0) {
-                return res.status(400).json("Post already exists");
+                return res.status(409).json({message: "Post already exists"});
 
             }
 
 
             db.query(
-                `INSERT INTO workexp(companyname, jobtitle, location, FORMAT_DATE(startdate, , enddate, description) 
+                `INSERT INTO workexp(companyname, jobtitle, location, startdate, enddate, description) 
             VALUES(?,?,?,?,?,?)`,
                 [companyname, jobtitle, location, startdate, enddate, description],
 
@@ -116,7 +118,7 @@ router.post("/", (req, res) => {
         });
 });
 
-//Uppdatera rader i tabellen
+//Uppdaterar inlagda uppgifter
 router.put("/:id", (req, res) => {
     const id = req.params.id;
     const { companyname, jobtitle, location, startdate, enddate, description } = req.body;
@@ -141,10 +143,13 @@ router.put("/:id", (req, res) => {
         [companyname, jobtitle, location, startdate, enddate, description, id],
         (error, result) => {
             if (error) {
+
+                //Vid fel skickas status 500 som felmeddelande.
                 console.error(error)
                 return res.status(500).json({ message: "Failed to update data" });
             }
 
+            //Om inget resultat hittas
             if (result.affectedRows === 0) {
                 return res.status(404).json({ message: "No post found" });
             }
@@ -166,13 +171,13 @@ router.delete("/:id", (req, res) => {
                 return res.status(500).json({ message: "Failed to delete data" });
             }
 
-            //Om inget result finns
+            //Om inget result hittas
             if (result.affectedRows === 0) {
                 return res.status(404).json({ message: "No posts found" });
             }
 
 
-            res.json({ message: "Row deleted" });
+            res.json({ message: "Post deleted" });
 
         });
 });
