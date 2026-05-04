@@ -8,7 +8,7 @@ const router = express.Router();
 
 //Route som hämtar allt i tabellen workexp
 router.get("/", (req, res) => {
-    db.query("SELECT * FROM workexp", (error, result) => {
+    db.query("SELECT * FROM workexp ORDER BY startdate DESC", (error, result) => {
 
         //Vid fel skickas status 500 som felmeddelande.
         if (error) {

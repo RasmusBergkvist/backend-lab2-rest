@@ -11,10 +11,10 @@ const db = mysql.createConnection({
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_DATABASE,
-    dateStrings: true
-    /* ssl: {
-         rejectUnauthorized: false,
-     }, */
+    dateStrings: true,
+     ssl: {
+        rejectUnauthorized: false,
+    },
 });
 
 
@@ -24,7 +24,7 @@ db.connect((error) => {
         return;
     }
     console.log("Connected to database!")
-    
+
 });
 
 module.exports = db;

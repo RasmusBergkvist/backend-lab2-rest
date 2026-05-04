@@ -3,8 +3,8 @@ I denna uppgift skapas ett REST API byggt med Express och MySQL. Genom CRUD (Cre
 
 ### Teknik
 * Databas: MySQL
-* NPM-paket: mySql, express, nodemon, dotenv, cors
-* API körs på httP://localhost:5000
+* Databasserver: Avion
+* NPM-paket: mysql, express, nodemon, dotenv, cors
 
 ## Kom igång
 * Klona ner repot.
