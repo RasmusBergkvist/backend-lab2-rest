@@ -12,9 +12,9 @@ router.get("/", (req, res) => {
 
         //Vid fel skickas status 500 som felmeddelande.
         if (error) {
-            
+
             console.log(error)
-            return res.status(500).json({ message: "Failed to get data"});
+            return res.status(500).json({ message: "Failed to get data" });
         }
 
         //Om inget result finns.
@@ -22,7 +22,7 @@ router.get("/", (req, res) => {
             return res.status(404).json({ message: "No posts found" });
         }
 
-       //Loppar igenom och ersätter tomma slutdatum med "Pågående anställning".
+        //Loppar igenom och ersätter tomma slutdatum med "Pågående anställning".
         result.forEach(row => {
             if (!row.enddate || row.enddate === "0000-00-00") {
                 row.enddate = "Pågående anställning";
@@ -30,7 +30,7 @@ router.get("/", (req, res) => {
         });
 
 
-         res.json(result);
+        res.json(result);
     });
 
 });
@@ -59,7 +59,7 @@ router.get("/:id", (req, res) => {
             }
         });
 
-       res.json(result);
+        res.json(result);
     });
 });
 
@@ -67,6 +67,10 @@ router.get("/:id", (req, res) => {
 //Lägg till poster om arbetslivserfarenhet
 router.post("/", (req, res) => {
     const { companyname, jobtitle, location, startdate, enddate, description } = req.body;
+
+    if (enddate === "") {
+        enddate = null;
+    }
 
     const errors = [];
 
@@ -92,7 +96,7 @@ router.post("/", (req, res) => {
             }
             //Om data redan finns skickas ett statusmeddelaned 409 Conflict.
             if (result.length > 0) {
-                return res.status(409).json({message: "Post already exists"});
+                return res.status(409).json({ message: "Post already exists" });
 
             }
 
@@ -122,6 +126,10 @@ router.post("/", (req, res) => {
 router.put("/:id", (req, res) => {
     const id = req.params.id;
     const { companyname, jobtitle, location, startdate, enddate, description } = req.body;
+
+    if (enddate === "") {
+        enddate = null;
+    }
 
 
     const errors = [];
