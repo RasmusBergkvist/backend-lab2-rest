@@ -66,11 +66,14 @@ router.get("/:id", (req, res) => {
 
 //Lägg till poster om arbetslivserfarenhet
 router.post("/", (req, res) => {
-    const { companyname, jobtitle, location, startdate, enddate, description } = req.body;
+    let { companyname, jobtitle, location, startdate, enddate, description } = req.body;
 
-    if (enddate === "") {
+
+    //Om slutdatum saknas eller lämnas tomt
+    if (enddate === "" || !enddate) {
         enddate = null;
     }
+
 
     const errors = [];
 
@@ -125,9 +128,10 @@ router.post("/", (req, res) => {
 //Uppdaterar inlagda uppgifter
 router.put("/:id", (req, res) => {
     const id = req.params.id;
-    const { companyname, jobtitle, location, startdate, enddate, description } = req.body;
+    let { companyname, jobtitle, location, startdate, enddate, description } = req.body;
 
-    if (enddate === "") {
+    //Om slutdatum saknas eller lämnas tomt
+    if (enddate === "" || !enddate) {
         enddate = null;
     }
 
