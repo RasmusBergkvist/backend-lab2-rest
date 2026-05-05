@@ -1,15 +1,18 @@
 ## Laboration 2.1 REST-API
 I denna uppgift skapas ett REST API byggt med Express och MySQL. Genom CRUD (Create, Read, Update, Delete) ska arbetslivserfarenhet kunna läggas till, uppdateras och raderas via API:et. Det kommer sedan att integreras med en webbplats i laborationens andra del.
 
+### Url till REST-API
+https://backend-lab2-rest.onrender.com/
+
 ### Teknik
 * Databas: MySQL
-* NPM-paket: mySql, express, nodemon, dotenv, cors
-* API körs på httP://localhost:5000
+* Databasserver: Aiven
+* NPM-paket: mysql, express, nodemon, dotenv, cors
 
 ## Kom igång
 * Klona ner repot.
-* Kör npm install  fö att installera beroenden.
-* Skapa en .env-fil (se .env.sample).
+* Kör npm install för att installera beroenden.
+* Skapa en .env-fil.
 * Kör node install.js för att skapa databastabeller.
 * Starta med npm run start.
 
