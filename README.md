@@ -46,7 +46,7 @@ Body (JSON)
     "description": "Webdevelopment"
 }
 ```
-Om enddate är tomt ell NULL visas "Pågående anställning" istället.
+Om enddate är tomt eller NULL visas "Pågående anställning" istället.
 
 Statuskod vid svar:
 * 201 Created: Om datan läggs till.
